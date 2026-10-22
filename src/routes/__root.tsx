@@ -78,14 +78,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Milagres Foundation — Supporting communities in Pune" },
+      {
+        name: "description",
+        content:
+          "Milagres Foundation is a Pune-based non-profit serving marginalized and economically weaker communities through health drives, livelihood training, and community support.",
+      },
+      { name: "author", content: "Milagres Foundation" },
+      { property: "og:title", content: "Milagres Foundation — Supporting communities in Pune" },
+      {
+        property: "og:description",
+        content:
+          "A Pune-based non-profit serving marginalized and economically weaker communities through health drives, livelihood training, and community support.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
