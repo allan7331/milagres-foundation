@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the Foundation homepage as a photo-led editorial page with semantic CSS tokens and shared Button controls; this preserves a coherent visual identity and accessible interactions.
+- Clearly label generated photography wherever it appears; illustrative scenes must never imply documentation of actual Foundation activities.

@@ -9,6 +9,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        citrus: "bg-accent text-accent-foreground hover:bg-accent/85",
+        inverse: "border border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:

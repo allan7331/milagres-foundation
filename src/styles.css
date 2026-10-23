@@ -48,6 +48,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-photo-ink: var(--photo-ink);
+  --color-photo-foreground: var(--photo-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -65,6 +67,10 @@
 
 :root {
   --radius: 0.625rem;
+  --photo-ink: oklch(0.19 0.025 255);
+  --photo-foreground: oklch(1 0 0);
+  --hero-shade: linear-gradient(90deg, oklch(0.19 0.025 255 / 92%) 0%, oklch(0.19 0.025 255 / 73%) 30%, oklch(0.19 0.025 255 / 8%) 70%);
+  --hero-shade-mobile: linear-gradient(0deg, oklch(0.19 0.025 255 / 96%) 0%, oklch(0.19 0.025 255 / 75%) 40%, oklch(0.19 0.025 255 / 5%) 100%);
   /* Cobalt & Citrus palette: cobalt #1748C8, sky #36B9F2, citrus #F4C928, near-white #F8FBFF */
   --background: oklch(0.985 0.006 230); /* #F8FBFF */
   --foreground: oklch(0.25 0.06 265);
@@ -101,6 +107,8 @@
 }
 
 .dark {
+  --photo-ink: oklch(0.19 0.025 255);
+  --photo-foreground: oklch(1 0 0);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -153,4 +161,33 @@
 
 @utility text-balance {
   text-wrap: balance;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { letter-spacing: 0; }
+.page-width { width: min(100% - 96px, 1280px); margin-inline: auto; }
+.editorial-hero { height: min(740px, calc(100svh - 156px)); min-height: 560px; }
+.hero-shade { background: var(--hero-shade); }
+.hero-heading { font-size: 88px; line-height: 1.02; letter-spacing: 0; }
+.section-heading { font-size: 48px; line-height: 1.12; letter-spacing: 0; }
+.photo-caption { font-size: 11px; line-height: 1.5; }
+.reveal-in { animation: reveal-in 700ms ease-out both; }
+@keyframes reveal-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 1023px) {
+  .page-width { width: calc(100% - 48px); }
+  .hero-heading { font-size: 68px; }
+}
+@media (max-width: 767px) {
+  html { scroll-padding-top: 80px; }
+  .page-width { width: calc(100% - 40px); }
+  .editorial-hero { height: 660px; min-height: 0; max-height: none; }
+  .hero-shade { background: var(--hero-shade-mobile); }
+  .hero-heading { font-size: 54px; }
+  .section-heading { font-size: 36px; }
+}
+@media (max-width: 380px) { .hero-heading { font-size: 46px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-in { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
