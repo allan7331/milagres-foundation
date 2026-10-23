@@ -1,0 +1,3 @@
+- [x] Refine the homepage into a distinctive, photo-led Cobalt & Citrus design.
+- [x] Check navigation, images, and desktop/mobile layout.
+- [x] Present the revised preview; genuine photos and final logo remain subject to Foundation approval.
