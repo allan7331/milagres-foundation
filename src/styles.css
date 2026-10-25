@@ -249,9 +249,9 @@ body { letter-spacing: 0; }
   .hero-inner { justify-content: flex-end; }
   .hero-copy { width: 100%; max-width: 480px; padding-bottom: 53px; }
   .hero-title { font-size: 50px; line-height: 1; margin-top: 12px; }
-  .hero-title br { display: none; }
+  .hero-title br { display: block; }
   .hero-promise { font-size: 29px; margin-top: 14px; }
-  .hero-promise br { display: none; }
+  .hero-promise br { display: block; }
   .hero-copy > p:last-of-type { margin-top: 15px; line-height: 1.8; max-width: 390px; }
   .hero-copy .action-button { margin-top: 20px; }
   .hero-scroll { display: none; }
