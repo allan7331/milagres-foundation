@@ -1,3 +1,3 @@
-- [x] Rebuild the homepage with the new tailoring portrait, editorial program features, and activity photography.
-- [x] Verify navigation, images, and desktop/mobile layouts.
-- [x] Present the new preview; genuine photos and final logo remain subject to Foundation approval.
+- [ ] Refine the approved editorial direction with stronger photo framing, typography, and section pacing.
+- [ ] Verify navigation, images, expandable details, and desktop/mobile layouts.
+- [ ] Present the refined preview; genuine photos and final logo remain subject to Foundation approval.
