@@ -53,13 +53,13 @@ function Hero() {
       <div className="portrait-shade absolute inset-0 -z-10" aria-hidden="true" />
       <div className="page-width hero-inner">
         <div className="hero-copy reveal-in">
-          <p className="eyebrow flex items-center gap-2.5 text-primary"><span className="size-2 rounded-full bg-primary" />Pune, India · Since 2014</p>
-          <h1 id="hero-heading" className="hero-title mt-6 font-display">Milagres<br />Foundation<span className="text-primary">.</span></h1>
+          <p className="eyebrow flex items-center gap-2.5 text-accent"><span className="size-2 rounded-full bg-accent" />Pune, India · Since 2014</p>
+          <h1 id="hero-heading" className="hero-title mt-6 font-display">Milagres<br />Foundation<span className="text-accent">.</span></h1>
           <p className="hero-promise mt-6 font-display">A little care.<br />A world of <span className="citrus-underline italic">possibility.</span></p>
-          <p className="mt-6 max-w-sm text-sm leading-7 text-muted-foreground">Health, livelihood skills and community support — working alongside Pune’s marginalized communities.</p>
-          <Button asChild className="action-button mt-7"><a href="#work">Discover our work <ArrowUpRight aria-hidden="true" /></a></Button>
+          <p className="mt-6 max-w-sm text-sm leading-7 text-photo-foreground/90">Health, livelihood skills and community support — working alongside Pune’s marginalized communities.</p>
+          <Button asChild variant="citrus" className="action-button mt-7"><a href="#work">Discover our work <ArrowUpRight aria-hidden="true" /></a></Button>
         </div>
-        <a href="#about" className="hero-scroll flex items-center gap-3 text-xs font-bold text-primary"><span className="flex size-9 items-center justify-center rounded-full border border-primary/30"><ArrowDown className="size-4" aria-hidden="true" /></span>Closer to the community</a>
+        <a href="#about" className="hero-scroll flex items-center gap-3 text-xs font-bold text-photo-foreground"><span className="flex size-9 items-center justify-center rounded-full border border-photo-foreground/40"><ArrowDown className="size-4" aria-hidden="true" /></span>Closer to the community</a>
       </div>
       <p className="photo-caption hero-photo-label">{illustrationLabel}</p>
     </section>
@@ -72,7 +72,7 @@ function Hero() {
 
 function About() {
   return <section id="about" className="page-width about-section">
-    <div className="about-side"><p className="eyebrow text-primary">01 — Who we are</p><div className="about-origin"><span className="about-year font-display text-primary">2014<span className="text-accent">.</span></span><p className="text-xs font-semibold text-muted-foreground">Our journey began in Pune.</p></div><figure className="about-photo"><img src={communityImage} alt="Illustration of neighbours sharing community supplies" width={1024} height={768} loading="lazy" /><PhotoCaption /></figure></div>
+    <div className="about-side"><p className="eyebrow text-primary">01 — Who we are</p><figure className="about-photo"><img src={communityImage} alt="Illustration of neighbours sharing community supplies" width={1024} height={768} loading="lazy" /><PhotoCaption /></figure><div className="about-origin"><span className="about-year font-display text-primary">2014<span className="text-accent">.</span></span><p className="text-xs font-semibold text-muted-foreground">Our journey<br />began in Pune.</p></div></div>
     <div><h2 className="section-heading font-display">Not far away.<br />Not someone else.<br /><span className="italic text-primary">Our community.</span></h2><div className="mt-7 grid gap-5 md:grid-cols-2"><p className="text-sm leading-7 text-muted-foreground">Founded by John Fernandes, Milagres Foundation is a Pune-based nonprofit serving marginalized and economically weaker communities.</p><p className="text-sm leading-7 text-muted-foreground">We bring people together through medical and blood donation drives, women’s tailoring training, and practical community support.</p></div><Button asChild variant="link" className="mt-5 h-auto px-0 py-2 font-bold"><a href="#work">Where care becomes action <ArrowRight aria-hidden="true" /></a></Button></div>
   </section>;
 }
@@ -120,7 +120,7 @@ function Involvement() {
     { number: "02", icon: HeartPulse, title: "Support the work.", label: "Donate", text: "Speak with the Foundation about supporting our programs. Online payment details are awaiting confirmation.", action: "Discuss a donation", href: "tel:+919422026832", tone: "bg-primary text-primary-foreground" },
     { number: "03", icon: Scissors, title: "Build with us.", label: "Collaborate", text: "Have an idea, an organisation or a skill to share? A conversation can be the beginning.", action: "Let’s collaborate", href: `mailto:${email}?subject=Collaboration%20enquiry`, tone: "bg-secondary text-secondary-foreground" },
   ];
-  return <section id="get-involved" className="page-width involvement-section"><div className="text-center"><p className="eyebrow text-primary">04 — Get involved</p><h2 className="section-heading mt-4 font-display">Good things happen<br />when <span className="italic text-primary">we come together.</span></h2></div><div className="involvement-grid mt-12">{options.map(option => <article key={option.number} className={`involvement-item ${option.tone}`}><div className="flex items-center justify-between"><p className="eyebrow">{option.number} / {option.label}</p><option.icon className="size-6" aria-hidden="true" /></div><h3 className="mt-9 font-display text-3xl">{option.title}</h3><p className="mt-4 text-sm leading-7 opacity-90">{option.text}</p><Button asChild variant="ghost" className="mt-8 h-auto justify-between rounded-none border-t border-current/30 px-0 pt-5 pb-0 text-current hover:bg-transparent hover:text-current"><a href={option.href}>{option.action}<ArrowUpRight aria-hidden="true" /></a></Button></article>)}</div></section>;
+  return <section id="get-involved" className="involvement-section"><div className="page-width"><div className="involvement-heading"><p className="eyebrow text-primary">04 — Get involved</p><h2 className="section-heading mt-4 font-display">Good things happen<br />when <span className="italic text-primary">we come together.</span></h2><HandHeart className="involvement-symbol" strokeWidth={1} aria-hidden="true" /></div><div className="involvement-grid mt-12">{options.map(option => <article key={option.number} className="involvement-item"><div className="flex items-center justify-between"><p className="eyebrow text-primary">{option.label}</p><span className="involvement-number font-display text-primary" aria-hidden="true">{option.number}<span className="text-accent">.</span></span></div><h3 className="mt-9 font-display text-3xl">{option.title}</h3><p className="mt-4 text-sm leading-7 text-muted-foreground">{option.text}</p><Button asChild variant="link" className="mt-8 h-auto justify-between rounded-none border-t border-border px-0 pt-5 pb-0"><a href={option.href}>{option.action}<ArrowUpRight aria-hidden="true" /></a></Button></article>)}</div></div></section>;
 }
 
 function Contact() {
