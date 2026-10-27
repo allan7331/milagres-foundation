@@ -1,3 +1,3 @@
-- [ ] Refine the approved editorial direction with stronger photo framing, typography, and section pacing.
-- [ ] Verify navigation, images, expandable details, and desktop/mobile layouts.
-- [ ] Present the refined preview; genuine photos and final logo remain subject to Foundation approval.
+- [x] Refine the approved editorial direction with stronger photo framing, typography, and section pacing.
+- [x] Verify navigation, images, expandable details, and desktop/mobile layouts.
+- [x] Present the refined preview; genuine photos and final logo remain subject to Foundation approval.
