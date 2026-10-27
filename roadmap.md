@@ -1,3 +1,3 @@
-- [x] Refine the approved editorial direction with stronger photo framing, typography, and section pacing.
-- [x] Verify navigation, images, expandable details, and desktop/mobile layouts.
-- [x] Present the refined preview; genuine photos and final logo remain subject to Foundation approval.
+- [ ] Create a more immersive opening photograph and distinctive About and program compositions, preserving the approved identity.
+- [ ] Verify navigation, expandable details, photo visibility, and layouts across screen sizes.
+- [ ] Present the refined preview; genuine photos and final logo remain subject to Foundation approval.
