@@ -1,3 +1,4 @@
 - [x] Create a more immersive opening photograph and distinctive About and program compositions, preserving the approved identity.
 - [x] Verify navigation, expandable details, photo visibility, and layouts across screen sizes.
 - [x] Present the refined preview; genuine photos and final logo remain subject to Foundation approval.
+- [x] Restore the oversized 2014 treatment and colored Get Involved cards; verify desktop and phone layouts.
