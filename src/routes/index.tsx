@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, ArrowDown, HeartPulse, Scissors, HandHeart, Menu, X, Plus, Minus, Phone, Mail, MapPin, Sprout } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ArrowDown, HeartPulse, Scissors, HandHeart, Plus, Minus, Phone, Mail, MapPin, Sprout } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import heroImage from "@/assets/hero-tailoring-woman.jpg";
 import tailoringImage from "@/assets/program-tailoring.jpg";
 import healthImage from "@/assets/hero-health-camp.jpg";
@@ -22,25 +23,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const links = [{ label: "Who we are", href: "#about" }, { label: "Our work", href: "#work" }, { label: "Our journey", href: "#stories" }, { label: "Contact", href: "#contact" }];
 const email = "Milagresfoundation3@gmail.com";
 const illustrationLabel = "AI-generated illustration · not a Foundation photograph";
-
-function Wordmark({ footer = false }: { footer?: boolean }) {
-  return <a href="#top" aria-label="Milagres Foundation home" className={`wordmark ${footer ? "text-primary-foreground" : "text-primary"}`}><span>milagres<span className="text-accent">.</span></span><small>FOUNDATION</small></a>;
-}
-
-function Header() {
-  const [open, setOpen] = useState(false);
-  return <header className="site-header sticky top-0 z-50 bg-background border-b border-border">
-    <div className="page-width flex h-20 items-center justify-between gap-5 lg:h-24">
-      <Wordmark />
-      <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">{links.map(link => <a className="nav-link text-sm font-semibold" key={link.href} href={link.href}>{link.label}</a>)}</nav>
-      <div className="flex items-center gap-3"><Button asChild variant="citrus" className="action-button hidden sm:inline-flex"><a href="#get-involved">Be part of the change <ArrowUpRight aria-hidden="true" /></a></Button><Button variant="ghost" size="icon" className="lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(value => !value)}>{open ? <X /> : <Menu />}</Button></div>
-    </div>
-    {open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="border-t border-border bg-background px-6 pb-5 lg:hidden">{[...links, { label: "Get involved", href: "#get-involved" }].map(link => <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="flex items-center justify-between border-b border-border py-4 font-semibold">{link.label}<ArrowUpRight className="size-4 text-primary" aria-hidden="true" /></a>)}</nav>}
-  </header>;
-}
 
 function PhotoCaption({ overlay = false }: { overlay?: boolean }) {
   return <figcaption className={overlay ? "photo-caption photo-caption-overlay" : "photo-caption mt-3 text-muted-foreground"}>{illustrationLabel}</figcaption>;
@@ -127,10 +111,6 @@ function Contact() {
   return <section id="contact" className="border-t border-border bg-muted/50"><div className="page-width contact-section"><div><p className="eyebrow text-primary">05 — Let’s connect</p><h2 className="section-heading mt-5 font-display">We’re right<br /><span className="italic text-primary">here in Pune.</span></h2><p className="mt-5 text-sm leading-7 text-muted-foreground">A question. An idea. A helping hand.<br />We’d love to hear from you.</p></div><div className="contact-details"><div className="contact-row"><MapPin aria-hidden="true" /><div><h3 className="eyebrow">Visit the Foundation</h3><address className="mt-3 text-sm not-italic leading-7 text-muted-foreground">Anand Corner Apartment, Office No. 10, First Floor,<br className="hidden sm:block" /> Near Anand Park, Wadgoansheri, Pune – 411014</address><Button asChild variant="link" className="mt-2 h-auto px-0 py-2 text-xs font-bold"><a href="https://www.google.com/maps/search/?api=1&query=Anand+Corner+Apartment+Anand+Park+Wadgoansheri+Pune+411014" target="_blank" rel="noopener noreferrer">Find the area on Google Maps <ArrowUpRight aria-hidden="true" /></a></Button></div></div><div className="contact-row"><Phone aria-hidden="true" /><div><h3 className="eyebrow">Call us</h3><a href="tel:+919422026832" className="mt-3 block font-semibold text-primary hover:underline">+91 9422026832</a></div></div><div className="contact-row"><Mail aria-hidden="true" /><div className="min-w-0"><h3 className="eyebrow">Write to us</h3><a href={`mailto:${email}`} className="mt-3 block break-all text-sm font-semibold text-primary hover:underline">{email}</a></div></div></div></div></section>;
 }
 
-function Footer() {
-  return <footer className="bg-primary text-primary-foreground"><div className="page-width pt-12 pb-7"><div className="flex flex-wrap items-start justify-between gap-8"><p className="font-display text-2xl leading-snug">Health. Skills. Community.<br /><span className="text-accent italic">Together, we make it possible.</span></p><nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-8 gap-y-3 text-xs font-semibold">{links.map(link => <a key={link.href} href={link.href} className="hover:text-accent">{link.label}</a>)}</nav><a href="#top" aria-label="Back to top" className="flex size-11 items-center justify-center rounded-full border border-primary-foreground/40 hover:bg-primary-foreground/10"><ArrowUpRight className="size-5" aria-hidden="true" /></a></div><a href="#top" aria-label="Milagres Foundation home" className="footer-name mt-10 block font-display">milagres<span className="text-accent">.</span></a><div className="flex flex-wrap justify-between gap-3 border-t border-primary-foreground/25 pt-5 text-[11px] text-primary-foreground/80"><p>© 2026 Milagres Foundation · Pune, India</p><p>Illustrative photography · Final logo pending approval</p></div></div></footer>;
-}
-
 function Index() {
-  return <div id="top" className="min-h-screen bg-background"><a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-background focus:p-4 focus:text-primary">Skip to content</a><Header /><main id="main-content"><Hero /><About /><Work /><Journey /><CommunityBanner /><Involvement /><Contact /></main><Footer /></div>;
+  return <div id="top" className="min-h-screen bg-background"><a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-background focus:p-4 focus:text-primary">Skip to content</a><SiteHeader /><main id="main-content"><Hero /><About /><Work /><Journey /><CommunityBanner /><Involvement /><Contact /></main><SiteFooter /></div>;
 }

@@ -14,4 +14,21 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches each approved Stage 4 page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const pages = [
+      ["/about", "/about"],
+      ["/work", "/work"],
+      ["/stories", "/stories"],
+      ["/get-involved", "/get-involved"],
+      ["/transparency", "/transparency"],
+      ["/contact", "/contact"],
+    ] as const;
+
+    for (const [path, routeId] of pages) {
+      const matches = router.matchRoutes(path);
+      expect(matches.at(-1)?.routeId, `expected ${path} to match ${routeId}`).toBe(routeId);
+    }
+  });
 });

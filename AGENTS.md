@@ -13,3 +13,4 @@
 - Clearly label generated photography wherever it appears; illustrative scenes must never imply documentation of actual Foundation activities.
 - Keep program and journey details in expandable homepage sections, and use direct contact links for involvement until separate verified content and submission workflows exist; this avoids thin pages and untested forms.
 - Use a staggered desktop journey grid that returns to a single reading order on small screens; this creates editorial rhythm without compromising navigation.
+- Keep the site header and footer shared across routes; this keeps navigation and identity consistent as the sitemap grows.
