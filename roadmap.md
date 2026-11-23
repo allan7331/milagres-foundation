@@ -2,6 +2,6 @@
 - [x] Verify navigation, expandable details, photo visibility, and layouts across screen sizes.
 - [x] Present the refined preview; genuine photos and final logo remain subject to Foundation approval.
 - [x] Restore the oversized 2014 treatment and colored Get Involved cards; verify desktop and phone layouts.
-- [ ] Stage 4: Build About, Our Work, Stories & Updates, Get Involved, Transparency, and Contact pages using confirmed information only.
-- [ ] Add shared site navigation, route-specific metadata, and focused routing coverage; preserve the homepage and live-site boundary.
-- [ ] Verify all seven pages, desktop/mobile layouts, visible generated-image labels, and the build; commit the finished Stage 4 work.
+- [x] Stage 4: Build About, Our Work, Stories & Updates, Get Involved, Transparency, and Contact pages using confirmed information only.
+- [x] Add shared site navigation, route-specific metadata, and focused routing coverage; preserve the homepage and live-site boundary.
+- [x] Verify all seven pages, desktop/mobile layouts, visible generated-image labels, and routing tests; commit the finished Stage 4 work.
