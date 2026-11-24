@@ -5,3 +5,5 @@
 - [x] Stage 4: Build About, Our Work, Stories & Updates, Get Involved, Transparency, and Contact pages using confirmed information only.
 - [x] Add shared site navigation, route-specific metadata, and focused routing coverage; preserve the homepage and live-site boundary.
 - [x] Verify all seven pages, desktop/mobile layouts, visible generated-image labels, and routing tests; commit the finished Stage 4 work.
+- [ ] Stage 5: Review verified copy, accessibility, mobile layouts, links, and page metadata; resolve issues found.
+- [ ] Replace illustrative images with Foundation-approved photographs when the user supplies them.
