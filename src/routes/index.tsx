@@ -49,7 +49,7 @@ function Hero() {
     </section>
     <div className="bg-primary text-primary-foreground"><div className="page-width purpose-strip">
       <span className="text-xs font-bold uppercase text-primary-foreground/75">Together, for a stronger Pune</span>
-      {[{ icon: HeartPulse, label: "Health", href: "#health" }, { icon: Scissors, label: "Livelihoods", href: "#tailoring" }, { icon: HandHeart, label: "Community", href: "#stories" }].map(item => <a className="flex items-center gap-3 text-sm font-semibold hover:text-accent" href={item.href} key={item.href}><item.icon className="size-5 text-accent" aria-hidden="true" />{item.label}<ArrowUpRight className="size-3.5" aria-hidden="true" /></a>)}
+      {[{ icon: HeartPulse, label: "Health", href: "#health" }, { icon: Scissors, label: "Livelihoods", href: "#tailoring" }, { icon: HandHeart, label: "Community", href: "#stories" }].map(item => <a className="flex min-h-11 items-center gap-3 text-sm font-semibold hover:text-accent" href={item.href} key={item.href}><item.icon className="size-5 text-accent" aria-hidden="true" />{item.label}<ArrowUpRight className="size-3.5" aria-hidden="true" /></a>)}
     </div></div>
   </>;
 }

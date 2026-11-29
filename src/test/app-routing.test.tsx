@@ -2,6 +2,7 @@ import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
+import { siteNavigation } from "@/components/site-shell";
 import { routeTree } from "@/routeTree.gen";
 
 // Match routes without running loaders or rendering: loaders may need a server or
@@ -29,6 +30,16 @@ describe("App routing", () => {
     for (const [path, routeId] of pages) {
       const matches = router.matchRoutes(path);
       expect(matches.at(-1)?.routeId, `expected ${path} to match ${routeId}`).toBe(routeId);
+    }
+  });
+
+  it("keeps every shared navigation destination connected to a page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const destinations = [...siteNavigation.map((item) => item.to), "/get-involved"] as const;
+
+    for (const path of destinations) {
+      const matches = router.matchRoutes(path);
+      expect(matches.at(-1)?.routeId, `expected shared navigation destination ${path} to resolve`).not.toBe(rootRouteId);
     }
   });
 });

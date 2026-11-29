@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 
-const navigation = [
+export const siteNavigation = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Our work", to: "/work" },
@@ -26,7 +26,7 @@ export function SiteHeader() {
           <small>FOUNDATION</small>
         </Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-4 lg:flex">
-          {navigation.map((item) => (
+          {siteNavigation.map((item) => (
             <Link
               key={item.to}
               to={item.to}
@@ -62,7 +62,7 @@ export function SiteHeader() {
           aria-label="Mobile navigation"
           className="border-t border-border bg-background px-6 pb-5 lg:hidden"
         >
-          {[...navigation, { label: "Get involved", to: "/get-involved" }].map((item) => (
+          {[...siteNavigation, { label: "Get involved", to: "/get-involved" }].map((item) => (
             <Link
               key={item.to}
               to={item.to}
@@ -93,9 +93,9 @@ export function SiteFooter() {
             aria-label="Footer navigation"
             className="grid grid-cols-2 gap-x-8 gap-y-3 text-xs font-semibold"
           >
-            {[...navigation.slice(1), { label: "Get involved", to: "/get-involved" }].map(
+            {[...siteNavigation.slice(1), { label: "Get involved", to: "/get-involved" }].map(
               (item) => (
-                <Link key={item.to} to={item.to} className="hover:text-accent">
+                  <Link key={item.to} to={item.to} className="flex min-h-11 items-center hover:text-accent">
                   {item.label}
                 </Link>
               ),
