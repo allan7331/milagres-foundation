@@ -7,6 +7,7 @@
 - [x] Verify all seven pages, desktop/mobile layouts, visible generated-image labels, and routing tests; commit the finished Stage 4 work.
 - [x] Stage 5: Review verified copy, accessibility, mobile layouts, links, and page metadata; enlarge small tap targets and verify all seven pages on phone, tablet, and desktop.
 - [ ] Replace illustrative images with Foundation-approved photographs when the user supplies them.
-- [ ] Stage 6: Prepare a safe backup, cost, hosting, and deployment plan without changing the existing live site or DNS.
-- [ ] Confirm the current site's host, backup access, email/forms/payment dependencies, approved assets, and launch prerequisites before any release.
-- [ ] Launch only after explicit approval; verify HTTPS, pages, contact paths, email/payment preservation, redirects, and post-launch behavior.
+- [x] Stage 6: Prepare a safe backup, cost, hosting, and deployment checklist from the current read-only status.
+- [ ] Identify the existing site's host and backup access; blocker: the hosting account/provider is still unknown.
+- [ ] Confirm email, forms, payment setup, approved photos/logo, and exact costs before release; blockers: provider details and approved materials.
+- [ ] Publish or switch the domain only after separate explicit approval and a verified backup; then check HTTPS, pages, contact paths, email/payment continuity, redirects, and post-launch behavior.
