@@ -8,6 +8,7 @@
 - [x] Stage 5: Review verified copy, accessibility, mobile layouts, links, and page metadata; enlarge small tap targets and verify all seven pages on phone, tablet, and desktop.
 - [ ] Replace illustrative images with Foundation-approved photographs when the user supplies them.
 - [x] Stage 6: Prepare a safe backup, cost, hosting, and deployment checklist from the current read-only status.
+- [ ] Refresh security scans and review the reported production dependency advisories before any publish decision.
 - [ ] Identify the existing site's host and backup access; blocker: the hosting account/provider is still unknown.
 - [ ] Confirm email, forms, payment setup, approved photos/logo, and exact costs before release; blockers: provider details and approved materials.
 - [ ] Publish or switch the domain only after separate explicit approval and a verified backup; then check HTTPS, pages, contact paths, email/payment continuity, redirects, and post-launch behavior.
