@@ -1,5 +1,5 @@
 
-name: Deploy Lovable Website to GitHub Pages
+name: Inspect Lovable Website Build
 
 on:
   push:
@@ -8,16 +8,11 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,20 +24,16 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Build website
-        run: bun run build -- --base=./
+        run: bun run build
 
-      - name: Upload website
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
+      - name: Inspect build output
+        run: |
+          echo "ROOT FOLDERS:"
+          ls -la
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          echo "BUILD OUTPUT FOLDERS:"
+          find . -maxdepth 4 -type d \( -name dist -o -name .output -o -name public \)
+
+          echo "HTML FILES:"
+          find . -maxdepth 5 -name index.html
+
