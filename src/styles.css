@@ -173,6 +173,17 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 body { letter-spacing: 0; }
 ::selection { background: var(--accent); color: var(--accent-foreground); }
 .page-width { width: min(100% - 112px, 1280px); margin-inline: auto; }
+.language-gate { min-height: 100svh; display: grid; place-items: center; padding: 48px 24px; color: var(--photo-foreground); background: var(--primary); }
+.language-gate-panel { width: min(100%, 900px); margin-inline: auto; }
+.language-gate-title { max-width: 820px; margin-top: 24px; font-size: clamp(42px, 6vw, 76px); line-height: 1.08; font-weight: 500; text-wrap: balance; }
+.language-gate-prompt { margin-top: 16px; font-size: clamp(18px, 2.4vw, 24px); line-height: 1.5; color: color-mix(in oklch, var(--photo-foreground) 88%, transparent); }
+.language-gate-note { margin-top: 22px; font-size: 13px; color: color-mix(in oklch, var(--photo-foreground) 74%, transparent); }
+.language-gate-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 38px; }
+.language-choice { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 1px solid color-mix(in oklch, var(--photo-foreground) 44%, transparent); background: transparent; padding: 18px 22px; color: var(--photo-foreground); font: inherit; font-size: 18px; font-weight: 700; text-align: left; cursor: pointer; transition: background-color 180ms, color 180ms, transform 180ms; }
+.language-choice:hover { background: color-mix(in oklch, var(--photo-foreground) 10%, transparent); transform: translateY(-2px); }
+.language-choice:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.language-choice-primary { color: var(--accent-foreground); border-color: var(--accent); background: var(--accent); }
+.language-choice-primary:hover { background: color-mix(in oklch, var(--accent) 90%, white); }
 .wordmark { display: inline-flex; flex-direction: column; line-height: 1; }
 .wordmark > span { font-size: 34px; font-weight: 800; }
 .wordmark small { margin-top: 7px; font-size: 9px; font-weight: 800; }
@@ -273,6 +284,9 @@ body { letter-spacing: 0; }
   .footer-name { font-size: 140px; }
 }
 @media (max-width: 767px) {
+  .language-gate { padding: 36px 22px; }
+  .language-gate-options { grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
+  .language-choice { min-height: 60px; }
   html { scroll-padding-top: 96px; }
   .page-width { width: calc(100% - 40px); }
   .portrait-hero { height: calc(100svh - 150px); min-height: 620px; max-height: 800px; }
