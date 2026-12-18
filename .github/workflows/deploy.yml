@@ -36,4 +36,8 @@ jobs:
 
           echo "HTML FILES:"
           find dist -type f -name "*.html"
-
+          
+      - name: Inspect shell HTML
+        run: |
+          echo "SHELL HTML CONTENT:"
+          cat dist/client/_shell.html
