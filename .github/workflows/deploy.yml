@@ -24,7 +24,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Build website
-        run: bun run build
+        run: bun run build -- --config vite.config.github.ts
 
       - name: Inspect build output
         run: |
