@@ -38,10 +38,20 @@ jobs:
 
           find dist/client -type f \( -name "*.html" -o -name "*.js" -o -name "*.css" \) -exec sed -i 's|="/assets/|="/milagres-foundation/assets/|g; s|='\''/assets/|='\''/milagres-foundation/assets/|g; s|="/favicon.ico|="/milagres-foundation/favicon.ico|g' {} +
 
+      
       - name: Check website files
         run: |
+          echo "FILE TYPE:"
+          file dist/client/index.html
+
+          echo ""
           echo "ASSET REFERENCES:"
-          grep -oE '/[^"]*assets/[^"]*' dist/client/index.html | head -20
+          grep -aEo '(/[^" ]*assets/[^" ]*)' dist/client/index.html | head -20
+
+          echo ""
+          echo "FAVICON REFERENCES:"
+          grep -aEo '(/[^" ]*favicon[^" ]*)' dist/client/index.html | head -10
+
           echo ""
           echo "TOTAL FILE COUNT:"
           find dist/client -type f | wc -l
