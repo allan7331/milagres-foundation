@@ -26,14 +26,14 @@ jobs:
       - name: Build website
         run: bun run build -- --config vite.config.github.ts
 
-      - name: Inspect build output
+      - name: Inspect generated website
         run: |
-          echo "ROOT FOLDERS:"
-          ls -la
+          echo "DIST CONTENTS:"
+          ls -lahR dist/client
 
-          echo "BUILD OUTPUT FOLDERS:"
-          find . -maxdepth 4 -type d \( -name dist -o -name .output -o -name public \)
+          echo "PRERENDERED FILES:"
+          find dist -type f | head -100
 
           echo "HTML FILES:"
-          find . -maxdepth 5 -name index.html
+          find dist -type f -name "*.html"
 
