@@ -121,7 +121,7 @@ export function SiteFooter() {
           milagres<span className="text-accent">.</span>
         </Link>
         <div className="flex flex-wrap justify-between gap-3 border-t border-primary-foreground/25 pt-5 text-[11px] text-primary-foreground/80">
-          <p>© 2026 Milagres Foundation · Pune, India</p>
+          <p>{t("footerCopyright")}</p>
           <p>{t("footerPhotoNote")}</p>
         </div>
       </div>

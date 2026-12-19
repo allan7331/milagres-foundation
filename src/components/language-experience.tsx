@@ -41,6 +41,11 @@ export function LanguageExperience({ children }: { children: ReactNode }) {
 }
 
 function LanguageGate({ onSelect }: { onSelect: (locale: Locale) => void }) {
+  const selectLanguage = (locale: Locale) => {
+    document.documentElement.lang = locale;
+    onSelect(locale);
+  };
+
   return (
     <main className="language-gate" aria-labelledby="language-gate-title">
       <section className="language-gate-panel">
@@ -50,15 +55,17 @@ function LanguageGate({ onSelect }: { onSelect: (locale: Locale) => void }) {
         </h1>
         <p className="language-gate-prompt" lang="hi">{hi.gateHindiPrompt}</p>
         <p className="language-gate-prompt" lang="mr">{mr.gateMarathiPrompt}</p>
-        <p className="language-gate-note">{en.gateNote}</p>
-        <div className="language-gate-options" aria-labelledby="language-gate-title">
-          <button type="button" className="language-choice language-choice-primary" lang="en" onClick={() => onSelect("en")}>
+        <p className="language-gate-note" lang="en">{en.gateNote}</p>
+        <p className="language-gate-note" lang="hi">{hi.gateNote}</p>
+        <p className="language-gate-note" lang="mr">{mr.gateNote}</p>
+        <div className="language-gate-options" role="group" aria-labelledby="language-gate-title">
+          <button type="button" className="language-choice language-choice-primary" lang="en" onClick={() => selectLanguage("en")}>
             English <span aria-hidden="true">→</span>
           </button>
-          <button type="button" className="language-choice" lang="hi" onClick={() => onSelect("hi")}>
+          <button type="button" className="language-choice" lang="hi" onClick={() => selectLanguage("hi")}>
             हिंदी <span aria-hidden="true">→</span>
           </button>
-          <button type="button" className="language-choice" lang="mr" onClick={() => onSelect("mr")}>
+          <button type="button" className="language-choice" lang="mr" onClick={() => selectLanguage("mr")}>
             मराठी <span aria-hidden="true">→</span>
           </button>
         </div>
