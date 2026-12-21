@@ -51,7 +51,7 @@ function StoriesPage() {
         </div>
         <div className="page-story-grid mt-12">
           {featuredStories.map((story) => (
-            <article className="page-story-card" key={story.title}>
+            <article className="page-story-card" key={story.titleKey}>
               <figure className="page-photo-figure">
                 <img src={story.image} alt={t(story.altKey)} width={1200} height={1500} loading="lazy" />
                 <figcaption>{t("photoLabel")}</figcaption>
