@@ -68,7 +68,7 @@ function About() {
 const programs = [
   { id: "tailoring", number: "01", categoryKey: "programLivelihood", title1Key: "programTailoringTitle1", title2Key: "programTailoringTitle2", image: tailoringImage, altKey: "tailoringImageAlt", icon: Scissors, descriptionKey: "programTailoringDescription", detailKey: "tailoringDetails", labelKey: "programTailoringLabel", subjectKey: "tailoringSubject" },
   { id: "health", number: "02", categoryKey: "programHealth", title1Key: "programHealthTitle1", title2Key: "programHealthTitle2", image: healthImage, altKey: "healthImageAlt", icon: HeartPulse, descriptionKey: "programHealthDescription", detailKey: "healthDetails", labelKey: "programHealthLabel", subjectKey: "healthSubject" },
-];
+] as const;
 
 function Work() {
   const { t } = useLanguage();
@@ -89,7 +89,7 @@ const activities = [
   { image: treesImage, altKey: "treesImageAlt", categoryKey: "activityEnvironment", titleKey: "storyTreesTitle", textKey: "storyTreesText", icon: Sprout },
   { image: childrenImage, altKey: "childrenImageAlt", categoryKey: "activityCommunity", titleKey: "storyChildrenTitle", textKey: "storyChildrenText", icon: HandHeart },
   { image: reliefImage, altKey: "reliefImageAlt", categoryKey: "activityRelief", titleKey: "storyReliefTitle", textKey: "storyReliefText", icon: HeartPulse },
-];
+] as const;
 
 function Journey() {
   const { t } = useLanguage();
@@ -112,8 +112,8 @@ function Involvement() {
     { number: "01", icon: HandHeart, titleKey: "volunteerTitle", labelKey: "volunteerLabel", textKey: "volunteerTextHome", actionKey: "volunteerAction", subjectKey: "volunteerSubject", href: `mailto:${email}`, tone: "bg-accent text-accent-foreground" },
     { number: "02", icon: HeartPulse, titleKey: "donateTitle", labelKey: "donateLabel", textKey: "donateTextHome", actionKey: "donateAction", href: "tel:+919422026832", tone: "bg-primary text-primary-foreground" },
     { number: "03", icon: Scissors, titleKey: "collaborateTitle", labelKey: "collaborateLabel", textKey: "collaborateTextHome", actionKey: "collaborateAction", subjectKey: "collaborationSubject", href: `mailto:${email}`, tone: "bg-community text-community-foreground" },
-  ];
-  return <section id="get-involved" className="involvement-section"><div className="page-width"><div className="involvement-heading text-center"><p className="eyebrow text-primary">{t("involvedEyebrow")}</p><h2 className="section-heading mt-4 font-display">{t("involvedTitle1")}<br />{t("involvedTitle2")} <span className="italic text-primary">{t("involvedTitle3")}</span></h2></div><div className="involvement-grid mt-12">{options.map(option => <article key={option.number} className={`involvement-item ${option.tone}`}><div className="flex items-center justify-between"><p className="eyebrow">{option.number} / {t(option.labelKey)}</p><option.icon className="size-6" aria-hidden="true" /></div><h3 className="mt-9 font-display text-3xl">{t(option.titleKey)}</h3><p className="mt-4 text-sm leading-7 opacity-90">{t(option.textKey)}</p><Button asChild variant="ghost" className="mt-8 h-auto justify-between rounded-none border-t border-current/30 px-0 pt-5 pb-0 text-current hover:bg-transparent hover:text-current"><a href={option.subjectKey ? `${option.href}?subject=${encodeURIComponent(t(option.subjectKey))}` : option.href}>{t(option.actionKey)}<ArrowUpRight aria-hidden="true" /></a></Button></article>)}</div></div></section>;
+  ] as const;
+  return <section id="get-involved" className="involvement-section"><div className="page-width"><div className="involvement-heading text-center"><p className="eyebrow text-primary">{t("involvedEyebrow")}</p><h2 className="section-heading mt-4 font-display">{t("involvedTitle1")}<br />{t("involvedTitle2")} <span className="italic text-primary">{t("involvedTitle3")}</span></h2></div><div className="involvement-grid mt-12">{options.map(option => <article key={option.number} className={`involvement-item ${option.tone}`}><div className="flex items-center justify-between"><p className="eyebrow">{option.number} / {t(option.labelKey)}</p><option.icon className="size-6" aria-hidden="true" /></div><h3 className="mt-9 font-display text-3xl">{t(option.titleKey)}</h3><p className="mt-4 text-sm leading-7 opacity-90">{t(option.textKey)}</p><Button asChild variant="ghost" className="mt-8 h-auto justify-between rounded-none border-t border-current/30 px-0 pt-5 pb-0 text-current hover:bg-transparent hover:text-current"><a href={"subjectKey" in option ? `${option.href}?subject=${encodeURIComponent(t(option.subjectKey))}` : option.href}>{t(option.actionKey)}<ArrowUpRight aria-hidden="true" /></a></Button></article>)}</div></div></section>;
 }
 
 function Contact() {
