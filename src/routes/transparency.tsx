@@ -2,12 +2,14 @@ import { ArrowUpRight, FileCheck2, HandCoins, ChartNoAxesColumnIncreasing } from
 import { createFileRoute } from "@tanstack/react-router";
 
 import { SiteFrame } from "@/components/site-shell";
+import { useLanguage } from "@/components/language-experience";
+import type { TranslationKey } from "@/lib/translations";
 
 const items = [
-  { title: "Registration particulars", detail: "Exact legal category, registration number, and supporting documents are not yet confirmed for publication.", icon: FileCheck2 },
-  { title: "Reports and accounts", detail: "No financial or annual report is included in this preview; approved documents can be added when supplied.", icon: HandCoins },
-  { title: "Impact and partnerships", detail: "No impact totals, partner names, or outcome figures are published without verification.", icon: ChartNoAxesColumnIncreasing },
-];
+  { titleKey: "registrationTitle", detailKey: "registrationDetail", icon: FileCheck2 },
+  { titleKey: "reportsTitle", detailKey: "reportsDetail", icon: HandCoins },
+  { titleKey: "impactTitle", detailKey: "impactDetail", icon: ChartNoAxesColumnIncreasing },
+] as const satisfies readonly { titleKey: TranslationKey; detailKey: TranslationKey; icon: typeof FileCheck2 | typeof HandCoins | typeof ChartNoAxesColumnIncreasing }[];
 
 export const Route = createFileRoute("/transparency")({
   component: TransparencyPage,
@@ -25,27 +27,29 @@ export const Route = createFileRoute("/transparency")({
 });
 
 function TransparencyPage() {
+  const { t } = useLanguage();
+
   return (
     <SiteFrame>
       <section className="page-hero border-b border-border bg-muted/50">
         <div className="page-width page-hero-inner">
-          <p className="eyebrow text-primary">05 — Transparency</p>
-          <h1 className="page-title mt-5 font-display">Clarity before<br /><span className="italic text-primary">claims.</span></h1>
-          <p className="page-lede mt-6 text-muted-foreground">We are keeping this page specific about what is known, and careful about what still needs Foundation confirmation.</p>
+          <p className="eyebrow text-primary">05 — {t("navTransparency")}</p>
+          <h1 className="page-title mt-5 font-display">{t("transparencyHeroTitle1")}<br /><span className="italic text-primary">{t("transparencyHeroTitle2")}</span></h1>
+          <p className="page-lede mt-6 text-muted-foreground">{t("transparencyHeroDescription")}</p>
         </div>
       </section>
 
       <section className="page-width page-transparency-section">
         <div className="page-transparency-intro">
-          <p className="eyebrow text-primary">Information awaiting confirmation</p>
-          <h2 className="mt-4 font-display text-4xl leading-tight">Trust is built with<br /><span className="italic text-primary">clear details.</span></h2>
-          <p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">The items below have not been confirmed for public release in this preview. No registration particulars, financial documents, impact figures, or partner claims are invented or implied.</p>
+          <p className="eyebrow text-primary">{t("transparencyPending")}</p>
+          <h2 className="mt-4 font-display text-4xl leading-tight">{t("transparencyTrust1")}<br /><span className="italic text-primary">{t("transparencyTrust2")}</span></h2>
+          <p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">{t("transparencyIntro")}</p>
         </div>
         <div className="page-transparency-list">
           {items.map((item) => (
-            <article key={item.title} className="page-transparency-item">
+            <article key={item.titleKey} className="page-transparency-item">
               <item.icon aria-hidden="true" className="size-5 text-primary" />
-              <div><h3 className="font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.detail}</p></div>
+              <div><h3 className="font-semibold">{t(item.titleKey)}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{t(item.detailKey)}</p></div>
             </article>
           ))}
         </div>
@@ -53,8 +57,8 @@ function TransparencyPage() {
 
       <section className="page-band border-y border-border bg-primary text-primary-foreground">
         <div className="page-width page-closing-cta page-closing-cta-inverse">
-          <div><p className="eyebrow text-accent">A question?</p><h2 className="mt-3 font-display text-3xl">Ask the Foundation directly.</h2></div>
-          <a className="page-inline-link text-primary-foreground" href="mailto:Milagresfoundation3@gmail.com?subject=Transparency%20information%20enquiry">Write to us <ArrowUpRight aria-hidden="true" /></a>
+          <div><p className="eyebrow text-accent">{t("askQuestion")}</p><h2 className="mt-3 font-display text-3xl">{t("askFoundation")}</h2></div>
+          <a className="page-inline-link text-primary-foreground" href={`mailto:Milagresfoundation3@gmail.com?subject=${encodeURIComponent(t("transparencySubject"))}`}>{t("writeToUs")} <ArrowUpRight aria-hidden="true" /></a>
         </div>
       </section>
     </SiteFrame>
