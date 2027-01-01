@@ -1,7 +1,7 @@
 export const en = {
-  gatePrompt: "Would you like to continue in English, Hindi, or Marathi?",
-  gateHindiPrompt: "क्या आप अंग्रेज़ी, हिंदी या मराठी में आगे बढ़ना चाहेंगे?",
-  gateMarathiPrompt: "तुम्हाला इंग्रजी, हिंदी की मराठीत पुढे जायचे आहे?",
+  gatePrompt: "Choose your language",
+  gateHindiPrompt: "अपनी भाषा चुनें",
+  gateMarathiPrompt: "तुमची भाषा निवडा",
   gateNote: "Choose your preferred language. You can change it at any time.",
   languageLabel: "Website language",
   languageChange: "Change language",
@@ -232,9 +232,9 @@ export const en = {
 export type TranslationKey = keyof typeof en;
 
 export const hi = {
-  gatePrompt: "क्या आप अंग्रेज़ी, हिंदी या मराठी में आगे बढ़ना चाहेंगे?",
-  gateHindiPrompt: "क्या आप अंग्रेज़ी, हिंदी या मराठी में आगे बढ़ना चाहेंगे?",
-  gateMarathiPrompt: "तुम्हाला इंग्रजी, हिंदी की मराठीत पुढे जायचे आहे?",
+  gatePrompt: "अपनी भाषा चुनें",
+  gateHindiPrompt: "अपनी भाषा चुनें",
+  gateMarathiPrompt: "तुमची भाषा निवडा",
   gateNote: "अपनी पसंदीदा भाषा चुनें। आप इसे कभी भी बदल सकते हैं।",
   languageLabel: "वेबसाइट की भाषा",
   languageChange: "भाषा बदलें",
@@ -463,9 +463,9 @@ export const hi = {
 } satisfies Record<TranslationKey, string>;
 
 export const mr = {
-  gatePrompt: "तुम्हाला इंग्रजी, हिंदी की मराठीत पुढे जायचे आहे?",
-  gateHindiPrompt: "क्या आप अंग्रेज़ी, हिंदी या मराठी में आगे बढ़ना चाहेंगे?",
-  gateMarathiPrompt: "तुम्हाला इंग्रजी, हिंदी की मराठीत पुढे जायचे आहे?",
+  gatePrompt: "तुमची भाषा निवडा",
+  gateHindiPrompt: "अपनी भाषा चुनें",
+  gateMarathiPrompt: "तुमची भाषा निवडा",
   gateNote: "तुमची आवडती भाषा निवडा. तुम्ही ती कधीही बदलू शकता.",
   languageLabel: "वेबसाइटची भाषा",
   languageChange: "भाषा बदला",

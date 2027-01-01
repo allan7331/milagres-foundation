@@ -47,19 +47,25 @@ function LanguageGate({ onSelect }: { onSelect: (locale: Locale) => void }) {
   };
 
   return (
-    <main className="language-gate" aria-labelledby="language-gate-title">
+    <main className="language-gate" aria-labelledby="language-gate-brand">
       <section className="language-gate-panel">
-        <p className="eyebrow text-accent">Milagres Foundation · Pune</p>
-        <h1 id="language-gate-title" className="language-gate-title font-display" lang="en">
-          {en.gatePrompt}
+        <h1 id="language-gate-brand" className="language-gate-brand font-display">
+          <span>Milagres Foundation</span>
+          <span className="language-gate-city">Pune</span>
         </h1>
-        <p className="language-gate-prompt" lang="hi">{hi.gateHindiPrompt}</p>
-        <p className="language-gate-prompt" lang="mr">{mr.gateMarathiPrompt}</p>
-        <p className="language-gate-note" lang="en">{en.gateNote}</p>
-        <p className="language-gate-note" lang="hi">{hi.gateNote}</p>
-        <p className="language-gate-note" lang="mr">{mr.gateNote}</p>
+        <div className="language-gate-divider" aria-hidden="true" />
+        <div className="language-gate-selection">
+          <h2 id="language-gate-title" className="language-gate-title" lang="en">
+            {en.gatePrompt}
+          </h2>
+          <p className="language-gate-prompt">
+            <span lang="hi">{hi.gateHindiPrompt}</span>
+            <span aria-hidden="true"> · </span>
+            <span lang="mr">{mr.gateMarathiPrompt}</span>
+          </p>
+        </div>
         <div className="language-gate-options" role="group" aria-labelledby="language-gate-title">
-          <button type="button" className="language-choice language-choice-primary" lang="en" onClick={() => selectLanguage("en")}>
+          <button type="button" className="language-choice" lang="en" onClick={() => selectLanguage("en")}>
             English <span aria-hidden="true">→</span>
           </button>
           <button type="button" className="language-choice" lang="hi" onClick={() => selectLanguage("hi")}>
